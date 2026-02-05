@@ -1,0 +1,20 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Add Employee</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <form action="/employees/add" method="POST">
+      <h2>Add Employee</h2>
+
+      <input name="name" placeholder="Employee Name" required />
+      <input name="email" type="email" placeholder="Email" required />
+      <input name="position" placeholder="Position" required />
+      <input name="salary" type="number" placeholder="Salary" required />
+
+      <button type="submit">Add Employee</button>
+      <a href="dashboard.html" class="back">Back</a>
+    </form>
+  </body>
+</html>

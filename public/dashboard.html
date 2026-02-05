@@ -1,0 +1,54 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h2>Employee Management Dashboard</h2>
+      <a href="/auth/logout" class="logout">Logout</a>
+    </header>
+
+    <div class="container">
+      <a href="addEmployee.html" class="btn">➕ Add Employee</a>
+
+      <table id="employeeTable">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Position</th>
+            <th>Salary</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <script>
+      fetch("/employees/all")
+        .then((res) => res.json())
+        .then((data) => {
+          const tbody = document.querySelector("tbody");
+          tbody.innerHTML = "";
+
+          data.forEach((emp) => {
+            tbody.innerHTML += `
+        <tr>
+          <td>${emp.name}</td>
+          <td>${emp.email}</td>
+          <td>${emp.position}</td>
+          <td>${emp.salary}</td>
+          <td>
+            <a href="editEmployee.html?id=${emp._id}" class="edit">Edit</a>
+            <a href="/employees/delete/${emp._id}" class="delete">Delete</a>
+          </td>
+        </tr>
+      `;
+          });
+        });
+    </script>
+  </body>
+</html>

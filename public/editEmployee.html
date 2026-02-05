@@ -1,0 +1,39 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Edit Employee</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <form id="editForm" method="POST">
+      <h2>Edit Employee</h2>
+
+      <input id="name" name="name" required />
+      <input id="email" name="email" type="email" required />
+      <input id="position" name="position" required />
+      <input id="salary" name="salary" type="number" required />
+
+      <button type="submit">Update Employee</button>
+      <a href="dashboard.html" class="back">Back</a>
+    </form>
+
+    <script>
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get("id");
+
+      fetch("/employees/all")
+        .then((res) => res.json())
+        .then((data) => {
+          const emp = data.find((e) => e._id === id);
+
+          document.getElementById("name").value = emp.name;
+          document.getElementById("email").value = emp.email;
+          document.getElementById("position").value = emp.position;
+          document.getElementById("salary").value = emp.salary;
+
+          document.getElementById("editForm").action =
+            `/employees/update/${id}`;
+        });
+    </script>
+  </body>
+</html>
